@@ -4,6 +4,14 @@
 
 一个轻量、无后端的静态博客：Markdown 写作、标签/分类、全文搜索、RSS、Giscus 评论、可选访问统计，推送到 `main` 分支后由 GitHub Actions 自动发布到 GitHub Pages。
 
+## 《末栏》连载
+
+- [连载目录](https://willowgslf-lgtm.github.io/my-blog/posts/molan-serial-index/)
+- [前传卷（重编版）](https://willowgslf-lgtm.github.io/my-blog/posts/story-prequel-rewrite/)
+- [欧洲线·第一天：第一例](https://willowgslf-lgtm.github.io/my-blog/posts/story-europe-day-01/)
+- [中国卷·第四篇：地火](https://willowgslf-lgtm.github.io/my-blog/posts/story-china-04-dihuo/)
+- [末栏档案站](https://willowgslf-lgtm.github.io/molan-arg-archive/)
+
 ## 本地运行
 
 需要 Node.js 20+。
