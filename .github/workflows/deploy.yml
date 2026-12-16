@@ -44,13 +44,6 @@ jobs:
             echo "BASE_PATH=/${REPO_NAME}/" >> "$GITHUB_ENV"
           fi
 
-      - name: Ensure App release sync script
-        run: |
-          mkdir -p scripts
-          if [ ! -f scripts/sync-app-release-posts.mjs ]; then
-            curl -fsSL "https://aka.doubaocdn.com/s/uyBNeKzUl1" -o scripts/sync-app-release-posts.mjs
-          fi
-
       - name: Sync App release posts
         run: npm run sync:app-posts
         env:
