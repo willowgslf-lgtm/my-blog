@@ -4,6 +4,8 @@ description: 如何把博客发布到 GitHub Pages、绑定自定义域名、开
 pubDate: 2026-12-15
 category: 教程
 tags: [GitHub Pages, 部署, Giscus]
+draft: true
+hidden: true
 ---
 
 本站的部署完全基于 GitHub，不需要任何自有服务器。
