@@ -6,13 +6,14 @@ import { formatDate, url, readingTime } from '../../utils/url';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts'))
-    .filter((post) => !post.data.draft)
+    .filter((post) => !post.data.draft && !post.data.hidden)
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
   return posts.map((post, index) => ({
     params: { id: post.id },
     props: {
       post,
+      // 列表按时间倒序：index-1 是较新的一篇，index+1 是较早的一篇
       newer: index > 0 ? posts[index - 1] : null,
       older: index < posts.length - 1 ? posts[index + 1] : null,
     },
@@ -132,6 +133,7 @@ const minutes = readingTime((post as { body?: string }).body);
 </BaseLayout>
 
 <script>
+  // 目录滚动高亮（渐进增强，不影响锚点跳转）
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('.toc-aside a[data-toc-slug]')
   );

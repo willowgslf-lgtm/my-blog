@@ -5,7 +5,7 @@ import { url } from '../utils/url';
 
 export async function GET(context) {
   const posts = (await getCollection('posts'))
-    .filter((post) => !post.data.draft)
+    .filter((post) => !post.data.draft && !post.data.hidden)
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
   return rss({

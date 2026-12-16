@@ -5,7 +5,7 @@ import PostCard from '../../components/PostCard.astro';
 import { url } from '../../utils/url';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).filter((p) => !p.data.draft);
+  const posts = (await getCollection('posts')).filter((p) => !p.data.draft && !p.data.hidden);
   const categoryMap = new Map<string, typeof posts>();
 
   for (const post of posts) {
