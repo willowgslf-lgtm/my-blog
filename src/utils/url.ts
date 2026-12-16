@@ -6,7 +6,8 @@ import { siteConfig } from '../site.config';
  */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL;
-  const clean = path.replace(/^\+/, '');
+  let clean = path;
+  while (clean.startsWith('/')) clean = clean.slice(1);
   return `${base}${clean}`;
 }
 
@@ -53,12 +54,12 @@ export function editPostUrl(id: string): string {
 /** 估算阅读时长（分钟）：中文约 400 字/分钟，英文约 200 词/分钟。 */
 export function readingTime(body?: string): number {
   if (!body) return 1;
-  const text = body
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/[#>*`_~\-![\]()]/g, ' ');
-  const cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
-  const words = (text.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9]+/g) || [])
-    .length;
+  let cjk = 0;
+  for (const ch of body) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code >= 0x4e00 && code <= 0x9fff) cjk += 1;
+  }
+  const words = (body.match(/[A-Za-z0-9]+/g) || []).length;
   return Math.max(1, Math.round(cjk / 400 + words / 200));
 }
 

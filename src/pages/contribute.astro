@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { newPostUrl, githubRepoUrl } from '../utils/url';
+---
+
+<BaseLayout title="投稿指南" description="如何向 willowLX 的博客投稿或提交修改">
+  <header class="page-head">
+    <div class="hero-kicker">Contribute</div>
+    <h1>写作与投稿</h1>
+    <p>所有文章都以 Markdown 存放在 GitHub，提交后会自动构建发布，全程免费。</p>
+  </header>
+
+  <section class="article-content" style="font-family: var(--font-sans); font-size: 1rem; line-height: 1.85;">
+    <h2>博主本人：直接发文</h2>
+    <p>
+      点击下面按钮会打开 GitHub 网页编辑器，并自动填好文章模板。修改文件名和正文后，
+      直接 <strong>Commit changes</strong> 到 <code>main</code> 分支，几分钟后网站自动更新。
+    </p>
+
+    <h2>访客投稿：Fork + Pull Request</h2>
+    <ol class="contribute-steps">
+      <li>
+        <strong>点击「开始投稿」</strong><br />
+        未登录时先注册/登录 GitHub；没有仓库写权限时，GitHub 会提示 Fork 到你自己的账号，按提示操作即可。
+      </li>
+      <li>
+        <strong>填写文章</strong><br />
+        把模板中的标题、日期、分类、标签和正文改成你的内容。文件名使用英文小写与连字符，例如
+        <code>my-first-post.md</code>。
+      </li>
+      <li>
+        <strong>提交 Pull Request</strong><br />
+        提交时选择 <strong>Propose changes</strong> → <strong>Create pull request</strong>。
+        博主审核合并后，文章会自动发布；合并前不会出现在线上。
+      </li>
+      <li>
+        <strong>修改已有文章</strong><br />
+        在任意文章底部点击「在 GitHub 上编辑本文」，同样通过 Pull Request 提交勘误或补充。
+      </li>
+    </ol>
+
+    <h2>文章格式说明</h2>
+    <p>每篇文章开头是 Frontmatter 元信息，正文是标准 Markdown：</p>
+    <pre><code>---
+title: "文章标题"
+description: "一句话摘要"
+pubDate: 2026-12-16
+category: "随笔"
+tags: ["标签一", "标签二"]
+draft: false
+---
+
+正文从这里开始……</code></pre>
+    <ul>
+      <li><code>category</code> 只填一个分类；<code>tags</code> 可以有多个标签。</li>
+      <li><code>draft: true</code> 表示草稿，不会出现在列表中。</li>
+      <li>图片可放在 <code>public/images/</code> 目录，正文用 <code>/my-blog/images/xxx.png</code> 引用。</li>
+    </ul>
+
+    <div class="contribute-cta">
+      <p style="margin:0; font-family: var(--font-serif); font-size: 1.1rem;">准备好写下一篇了吗？</p>
+      <a class="btn" href={newPostUrl()} target="_blank" rel="noopener noreferrer">在 GitHub 上新建文章</a>
+      <p style="margin:1rem 0 0; font-size: 0.88rem;">
+        或访问
+        <a href={githubRepoUrl()} target="_blank" rel="noopener noreferrer">仓库主页</a>
+      </p>
+    </div>
+
+    <h2>留言与讨论</h2>
+    <p>
+      文章评论区基于 GitHub Discussions（Giscus）。若评论区尚未显示，说明博主还在完成一次性配置；
+      配置完成后，读者可用 GitHub 账号直接留言，无需额外注册。
+    </p>
+  </section>
+</BaseLayout>

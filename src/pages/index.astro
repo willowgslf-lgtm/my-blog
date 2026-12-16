@@ -3,28 +3,76 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { siteConfig } from '../site.config';
+import { formatDate, url, newPostUrl } from '../utils/url';
 
 const posts = (await getCollection('posts'))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const [featured, ...rest] = posts;
+const categories = new Set(posts.map((p) => p.data.category).filter(Boolean));
 ---
 
 <BaseLayout>
   <section class="hero">
+    <div class="hero-kicker">WillowLX Journal · 独立博客</div>
     <h1>{siteConfig.title}</h1>
     <p>{siteConfig.description}</p>
+    <div class="hero-actions">
+      {featured && (
+        <a class="btn" href={url(`posts/${featured.id}/`)}>开始阅读最新一篇</a>
+      )}
+      <a class="btn btn--ghost" href={newPostUrl()} target="_blank" rel="noopener noreferrer">
+        写文章 / 投稿
+      </a>
+    </div>
+    <div class="hero-meta">
+      {posts.length} 篇文章 · {categories.size} 个分类 · 持续更新中
+    </div>
   </section>
 
   {
-    posts.length > 0 ? (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </ul>
-    ) : (
+    featured && (
+      <section class="featured">
+        <div class="featured__cat">精选 · {featured.data.category}</div>
+        <h2 class="featured__title">
+          <a href={url(`posts/${featured.id}/`)}>{featured.data.title}</a>
+        </h2>
+        {featured.data.description && (
+          <p class="featured__desc">{featured.data.description}</p>
+        )}
+        <div class="post-meta">
+          <time datetime={featured.data.pubDate.toISOString()}>
+            {formatDate(featured.data.pubDate)}
+          </time>
+          <a class="featured__more" href={url(`posts/${featured.id}/`)}>
+            阅读全文 →
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <>
+        <div class="section-title">
+          <h2>最新文章</h2>
+          <span class="section-title__en">Latest Posts</span>
+        </div>
+        <ul class="post-list">
+          {rest.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    posts.length === 0 && (
       <div class="empty-state">
-        还没有已发布的文章，去 <code>src/content/posts/</code> 写下第一篇吧。
+        还没有已发布的文章，点击右上角「写文章」写下第一篇吧。
       </div>
     )
   }
