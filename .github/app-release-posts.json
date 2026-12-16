@@ -7,7 +7,7 @@
       "slug": "app-release-v3-0-9",
       "path": "src/content/posts/app-release-v3-0-9.md",
       "publishedAt": "2026-12-10T06:59:03Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476369339": {
@@ -16,7 +16,7 @@
       "slug": "app-release-v3-0-10",
       "path": "src/content/posts/app-release-v3-0-10.md",
       "publishedAt": "2026-12-10T08:32:30Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476382278": {
@@ -25,7 +25,7 @@
       "slug": "app-release-v3-0-11",
       "path": "src/content/posts/app-release-v3-0-11.md",
       "publishedAt": "2026-12-10T08:45:05Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476404466": {
@@ -34,7 +34,7 @@
       "slug": "app-release-v3-0-12",
       "path": "src/content/posts/app-release-v3-0-12.md",
       "publishedAt": "2026-12-10T09:05:35Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476421059": {
@@ -43,7 +43,7 @@
       "slug": "app-release-v3-0-13",
       "path": "src/content/posts/app-release-v3-0-13.md",
       "publishedAt": "2026-12-10T09:23:57Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476443151": {
@@ -52,7 +52,7 @@
       "slug": "app-release-v3-0-14",
       "path": "src/content/posts/app-release-v3-0-14.md",
       "publishedAt": "2026-12-10T09:40:28Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476453006": {
@@ -61,7 +61,7 @@
       "slug": "app-release-v3-0-15",
       "path": "src/content/posts/app-release-v3-0-15.md",
       "publishedAt": "2026-12-10T09:53:14Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476491786": {
@@ -70,7 +70,7 @@
       "slug": "app-release-v3-0-16",
       "path": "src/content/posts/app-release-v3-0-16.md",
       "publishedAt": "2026-12-10T10:21:37Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476628999": {
@@ -79,7 +79,7 @@
       "slug": "app-release-v3-0-17",
       "path": "src/content/posts/app-release-v3-0-17.md",
       "publishedAt": "2026-12-10T12:21:01Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476681276": {
@@ -88,7 +88,7 @@
       "slug": "app-release-v3-0-18",
       "path": "src/content/posts/app-release-v3-0-18.md",
       "publishedAt": "2026-12-10T13:04:07Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.766Z"
     },
     "476705557": {
@@ -97,7 +97,7 @@
       "slug": "app-release-v3-0-19",
       "path": "src/content/posts/app-release-v3-0-19.md",
       "publishedAt": "2026-12-10T13:23:04Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "476865178": {
@@ -106,7 +106,7 @@
       "slug": "app-release-v3-1-0",
       "path": "src/content/posts/app-release-v3-1-0.md",
       "publishedAt": "2026-12-10T15:12:11Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477537220": {
@@ -115,7 +115,7 @@
       "slug": "app-release-v3-1-1",
       "path": "src/content/posts/app-release-v3-1-1.md",
       "publishedAt": "2026-12-11T01:15:34Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477558661": {
@@ -124,7 +124,7 @@
       "slug": "app-release-v3-1-2",
       "path": "src/content/posts/app-release-v3-1-2.md",
       "publishedAt": "2026-12-11T01:46:26Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477592977": {
@@ -133,7 +133,7 @@
       "slug": "app-release-v3-1-3",
       "path": "src/content/posts/app-release-v3-1-3.md",
       "publishedAt": "2026-12-11T02:34:10Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477649058": {
@@ -142,7 +142,7 @@
       "slug": "app-release-v3-1-4",
       "path": "src/content/posts/app-release-v3-1-4.md",
       "publishedAt": "2026-12-11T03:50:30Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477705648": {
@@ -151,7 +151,7 @@
       "slug": "app-release-v3-1-5",
       "path": "src/content/posts/app-release-v3-1-5.md",
       "publishedAt": "2026-12-11T05:12:03Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477725443": {
@@ -160,7 +160,7 @@
       "slug": "app-release-v3-1-6",
       "path": "src/content/posts/app-release-v3-1-6.md",
       "publishedAt": "2026-12-11T05:47:02Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477766393": {
@@ -169,7 +169,7 @@
       "slug": "app-release-v3-1-7",
       "path": "src/content/posts/app-release-v3-1-7.md",
       "publishedAt": "2026-12-11T06:38:47Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477790995": {
@@ -178,7 +178,7 @@
       "slug": "app-release-v3-1-8",
       "path": "src/content/posts/app-release-v3-1-8.md",
       "publishedAt": "2026-12-11T07:08:51Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "477852043": {
@@ -187,7 +187,7 @@
       "slug": "app-release-v3-1-9",
       "path": "src/content/posts/app-release-v3-1-9.md",
       "publishedAt": "2026-12-11T08:04:34Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "479269146": {
@@ -196,7 +196,7 @@
       "slug": "app-release-v3-2-0",
       "path": "src/content/posts/app-release-v3-2-0.md",
       "publishedAt": "2026-12-12T07:54:39Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "479532821": {
@@ -205,7 +205,7 @@
       "slug": "app-release-v3-3-0",
       "path": "src/content/posts/app-release-v3-3-0.md",
       "publishedAt": "2026-12-12T14:18:10Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.767Z"
     },
     "479585886": {
@@ -214,7 +214,7 @@
       "slug": "app-release-v3-3-1",
       "path": "src/content/posts/app-release-v3-3-1.md",
       "publishedAt": "2026-12-12T15:28:23Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481033314": {
@@ -223,7 +223,7 @@
       "slug": "app-release-v3-3-2",
       "path": "src/content/posts/app-release-v3-3-2.md",
       "publishedAt": "2026-12-14T02:40:44Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481086690": {
@@ -232,7 +232,7 @@
       "slug": "app-release-v3-3-3",
       "path": "src/content/posts/app-release-v3-3-3.md",
       "publishedAt": "2026-12-14T03:57:02Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481214149": {
@@ -241,7 +241,7 @@
       "slug": "app-release-v3-3-4",
       "path": "src/content/posts/app-release-v3-3-4.md",
       "publishedAt": "2026-12-14T06:50:23Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481292820": {
@@ -250,7 +250,7 @@
       "slug": "app-release-v3-3-5",
       "path": "src/content/posts/app-release-v3-3-5.md",
       "publishedAt": "2026-12-14T08:15:45Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481310578": {
@@ -259,7 +259,7 @@
       "slug": "app-release-v3-3-6",
       "path": "src/content/posts/app-release-v3-3-6.md",
       "publishedAt": "2026-12-14T08:32:25Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.768Z"
     },
     "481367602": {
@@ -268,7 +268,7 @@
       "slug": "app-release-v3-3-7",
       "path": "src/content/posts/app-release-v3-3-7.md",
       "publishedAt": "2026-12-14T09:24:05Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482599397": {
@@ -277,7 +277,7 @@
       "slug": "app-release-v3-3-8",
       "path": "src/content/posts/app-release-v3-3-8.md",
       "publishedAt": "2026-12-15T02:46:37Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482661314": {
@@ -286,7 +286,7 @@
       "slug": "app-release-v3-3-9",
       "path": "src/content/posts/app-release-v3-3-9.md",
       "publishedAt": "2026-12-15T04:05:45Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482749367": {
@@ -295,7 +295,7 @@
       "slug": "app-release-v3-4-0",
       "path": "src/content/posts/app-release-v3-4-0.md",
       "publishedAt": "2026-12-15T06:03:16Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482769059": {
@@ -304,7 +304,7 @@
       "slug": "app-release-v3-4-1",
       "path": "src/content/posts/app-release-v3-4-1.md",
       "publishedAt": "2026-12-15T06:26:21Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482785836": {
@@ -313,7 +313,7 @@
       "slug": "app-release-v3-4-2",
       "path": "src/content/posts/app-release-v3-4-2.md",
       "publishedAt": "2026-12-15T06:45:13Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482798709": {
@@ -322,7 +322,7 @@
       "slug": "app-release-v3-4-3",
       "path": "src/content/posts/app-release-v3-4-3.md",
       "publishedAt": "2026-12-15T06:59:21Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482870476": {
@@ -331,7 +331,7 @@
       "slug": "app-release-v3-4-4",
       "path": "src/content/posts/app-release-v3-4-4.md",
       "publishedAt": "2026-12-15T08:12:41Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "482988050": {
@@ -340,7 +340,7 @@
       "slug": "app-release-v3-4-5",
       "path": "src/content/posts/app-release-v3-4-5.md",
       "publishedAt": "2026-12-15T09:52:30Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "484129249": {
@@ -349,7 +349,7 @@
       "slug": "app-release-v3-4-6",
       "path": "src/content/posts/app-release-v3-4-6.md",
       "publishedAt": "2026-12-16T01:32:18Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.769Z"
     },
     "484171125": {
@@ -358,7 +358,7 @@
       "slug": "app-release-v3-4-7",
       "path": "src/content/posts/app-release-v3-4-7.md",
       "publishedAt": "2026-12-16T02:26:39Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.770Z"
     },
     "484203157": {
@@ -367,7 +367,7 @@
       "slug": "app-release-v3-4-8",
       "path": "src/content/posts/app-release-v3-4-8.md",
       "publishedAt": "2026-12-16T03:08:16Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.770Z"
     },
     "484290729": {
@@ -376,7 +376,7 @@
       "slug": "app-release-v3-4-9",
       "path": "src/content/posts/app-release-v3-4-9.md",
       "publishedAt": "2026-12-16T05:03:40Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.770Z"
     },
     "484317694": {
@@ -385,7 +385,7 @@
       "slug": "app-release-v3-5-0",
       "path": "src/content/posts/app-release-v3-5-0.md",
       "publishedAt": "2026-12-16T05:39:29Z",
-      "status": "created",
+      "status": "present",
       "syncedAt": "2026-12-16T06:10:16.770Z"
     }
   }
