@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Giscus from '../../components/Giscus.astro';
-import { formatDate, url, editPostUrl, readingTime } from '../../utils/url';
+import { formatDate, url, readingTime } from '../../utils/url';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts'))
@@ -31,7 +31,6 @@ const { Content, headings } = await render(post);
 
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const minutes = readingTime((post as { body?: string }).body);
-const editUrl = editPostUrl(post.id);
 ---
 
 <BaseLayout title={title} description={description} wide>
@@ -76,14 +75,6 @@ const editUrl = editPostUrl(post.id);
       </div>
 
       <footer class="article-footer">
-        <a class="edit-on-github" href={editUrl} target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-          </svg>
-          编辑这篇文章
-        </a>
-
         {
           tags.length > 0 && (
             <div class="chip-row" aria-label="文章标签">
