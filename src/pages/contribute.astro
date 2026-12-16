@@ -1,74 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { url, newPostUrl, githubRepoUrl } from '../utils/url';
+import { url } from '../utils/url';
 ---
 
-<BaseLayout title="投稿" description="如何在 willowLX 的博客发文或投稿">
+<BaseLayout title="评论与写作" description="博客的评论和写作权限说明">
   <header class="page-head">
-    <h1>投稿</h1>
-    <p>文章是 Markdown 文件，存在 GitHub 仓库里，合并到 main 后自动发布。</p>
+    <h1>评论与写作</h1>
+    <p>文章公开阅读；评论使用 GitHub 账号；写作仅对博主开放。</p>
   </header>
 
   <section class="article-content" style="font-family: var(--font-sans); font-size: 1rem; line-height: 1.85;">
-    <h2>在站内写作页发布</h2>
+    <h2>读者评论</h2>
     <p>
-      博主可以直接进入<a href={url('admin')}>写作后台</a>写新文章或修改旧文章。
-      第一次使用需要按页面提示填一次 GitHub 令牌，之后提交、更新都在网页里完成，不用手动找文件。
+      在文章底部的评论区使用 GitHub 账号授权后即可留言。评论由 Giscus 承载，
+      数据保存在仓库的 GitHub Discussions 中。
     </p>
-    <div class="contribute-cta">
-      <a class="btn" href={url('admin')}>进入写作后台</a>
-    </div>
+    <p>如果暂时没有看到评论框，说明评论功能还在完成 Giscus 初始化配置。</p>
 
-    <h2>访客投稿：Fork 后发 Pull Request</h2>
-    <ol class="contribute-steps">
-      <li>
-        <strong>新建文章</strong><br />
-        点下面的按钮打开 GitHub 编辑器。没有仓库写权限时，按提示 Fork 到自己的账号。
-      </li>
-      <li>
-        <strong>填写内容</strong><br />
-        修改标题、日期、分类、标签和正文。文件名用英文小写和连字符，例如
-        <code>my-first-post.md</code>。
-      </li>
-      <li>
-        <strong>提交 Pull Request</strong><br />
-        依次选择 <strong>Propose changes</strong> 和 <strong>Create pull request</strong>。
-        合并后文章才会上线。
-      </li>
-      <li>
-        <strong>修改已有文章</strong><br />
-        在文章底部点「编辑这篇文章」，同样通过 Pull Request 提交改动。
-      </li>
-    </ol>
-
-    <div class="contribute-cta">
-      <a class="btn" href={newPostUrl()} target="_blank" rel="noopener noreferrer">在 GitHub 上新建文章</a>
-      <p style="margin:1rem 0 0; font-size: 0.88rem;">
-        或访问
-        <a href={githubRepoUrl()} target="_blank" rel="noopener noreferrer">仓库</a>
-      </p>
-    </div>
-
-    <h2>文章格式</h2>
-    <pre><code>---
-title: "文章标题"
-description: "一句话摘要"
-pubDate: 2026-12-16
-category: "随笔"
-tags: ["标签一", "标签二"]
-draft: false
----
-
-正文从这里开始……</code></pre>
-    <ul>
-      <li><code>category</code> 填一个分类，<code>tags</code> 可以有多个标签。</li>
-      <li><code>draft: true</code> 是草稿，不会出现在列表里。</li>
-    </ul>
-
-    <h2>评论</h2>
+    <h2>博主写作</h2>
     <p>
-      评论使用 Giscus，基于 GitHub Discussions。评论区没显示，是因为还没完成配置；
-      开通后用 GitHub 账号即可留言。
+      博主可以进入<a href={url('admin')}>写作后台</a>发布或修改文章。
+      后台会校验 GitHub 账号和仓库写入权限；没有写入权限的账号不能提交文章。
+    </p>
+
+    <h2>访客投稿</h2>
+    <p>
+      当前不开放访客直接发文或 Pull Request 投稿。如有内容建议，可在对应文章评论区说明。
     </p>
   </section>
 </BaseLayout>

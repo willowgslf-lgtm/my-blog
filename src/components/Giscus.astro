@@ -2,8 +2,8 @@
 import { siteConfig } from '../site.config';
 
 const g = siteConfig.giscus;
-// 未配置仓库时不渲染评论区，也不加载外部脚本
 const enabled = Boolean(g.repo && g.repoId && g.categoryId);
+const owner = siteConfig.repo.split('/')[0];
 ---
 
 {
@@ -49,7 +49,6 @@ const enabled = Boolean(g.repo && g.repoId && g.categoryId);
           }
           loadGiscus();
 
-          // 主题切换时通过 postMessage 同步给 Giscus iframe
           document.addEventListener('themechange', function (e) {
             var iframe = document.querySelector('iframe.giscus-frame');
             if (!iframe || !iframe.contentWindow) return;
@@ -61,5 +60,21 @@ const enabled = Boolean(g.repo && g.repoId && g.categoryId);
         })();
       </script>
     </section>
+  )
+}
+
+{
+  !enabled && (
+    <section class="comments" id="giscus-setup" hidden>
+      <h2>评论</h2>
+      <p>评论区尚未完成 Giscus 配置。配置后，读者可以直接用 GitHub 账号登录并评论。</p>
+    </section>
+    <script is:inline define:vars={{ owner }}>
+      try {
+        if (localStorage.getItem('blog_github_owner') === owner) {
+          document.getElementById('giscus-setup')?.removeAttribute('hidden');
+        }
+      } catch (e) {}
+    </script>
   )
 }

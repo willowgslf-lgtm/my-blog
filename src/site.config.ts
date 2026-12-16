@@ -11,17 +11,17 @@ export const siteConfig = {
   /** 建站年份（页脚版权起始年份） */
   since: 2026,
 
-  /** GitHub 仓库（用于“写文章 / 编辑本文 / 投稿”跳转） */
+  /** GitHub 仓库（用于写作后台、编辑本文、投稿跳转） */
   repo: 'willowgslf-lgtm/my-blog',
   branch: 'main',
 
   /**
    * Giscus 评论（基于 GitHub Discussions）。
    * 配置步骤见 README.md「开启评论」。
-   * 四项留空时文章页不显示评论区，不会加载任何外部脚本。
+   * repoId/categoryId 为空时不加载评论脚本。
    */
   giscus: {
-    repo: '', // 例如 "your-name/your-blog"
+    repo: 'willowgslf-lgtm/my-blog',
     repoId: '',
     category: 'Announcements',
     categoryId: '',
@@ -35,7 +35,7 @@ export const siteConfig = {
    * 都留空则不加载任何统计代码。
    */
   analytics: {
-    umamiSrc: '', // 例如 "https://umami.example.com/script.js"
+    umamiSrc: '',
     umamiWebsiteId: '',
   },
 } as const;
