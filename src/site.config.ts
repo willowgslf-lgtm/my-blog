@@ -22,9 +22,9 @@ export const siteConfig = {
    */
   giscus: {
     repo: 'willowgslf-lgtm/my-blog',
-    repoId: '',
+    repoId: 'R_kgDOWVK5ZQ',
     category: 'Announcements',
-    categoryId: '',
+    categoryId: 'DIC_kwDOWVK5Zc4DNl4I',
     mapping: 'pathname',
     lang: 'zh-CN',
   },
