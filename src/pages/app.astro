@@ -31,6 +31,17 @@ import { appRelease } from '../data/appRelease';
     </p>
   </section>
 
+  <section class="app-feedback" aria-label="问题反馈">
+    <h2>问题反馈</h2>
+    <p>
+      下载、安装或更新时遇到问题，可以发邮件到
+      <a href="mailto:willogslf@gmail.com?subject=Talkghost%20%E4%B8%8B%E8%BD%BD%E5%8F%8D%E9%A6%88">
+        willogslf@gmail.com
+      </a>
+      ，也可以在页面底部留言。
+    </p>
+  </section>
+
   <section class="changelog" aria-labelledby="changelog-title">
     <div class="changelog__head">
       <h2 id="changelog-title">更新日志</h2>
@@ -89,6 +100,7 @@ import { appRelease } from '../data/appRelease';
   }
 
   .app-note,
+  .app-feedback,
   .changelog {
     margin-top: 2.2rem;
     padding-top: 1.4rem;
@@ -96,6 +108,7 @@ import { appRelease } from '../data/appRelease';
   }
 
   .app-note h2,
+  .app-feedback h2,
   .changelog h2 {
     margin: 0 0 0.9rem;
     font-family: var(--font-sans);
@@ -115,7 +128,14 @@ import { appRelease } from '../data/appRelease';
     margin-top: 1rem;
   }
 
+  .app-feedback p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+
   .app-note a,
+  .app-feedback a,
   .changelog__head a {
     color: var(--accent);
     text-underline-offset: 3px;
