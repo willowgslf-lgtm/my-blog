@@ -11,12 +11,12 @@ permissions:
 
 concurrency:
   group: import-serial-posts
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
 
     steps:
       - name: Check out main
@@ -29,11 +29,17 @@ jobs:
           BUNDLE_URL: https://aka.doubaocdn.com/s/UbrMzGKTWY
         run: |
           set -euo pipefail
-          curl -fL --retry 2 "$BUNDLE_URL" -o /tmp/my-blog-serial-bundle.zip
-          mkdir -p /tmp/my-blog-serial
-          unzip -q /tmp/my-blog-serial-bundle.zip -d /tmp/my-blog-serial
+          curl -fL --connect-timeout 20 --max-time 180 --retry 3 --retry-delay 3 "$BUNDLE_URL" -o /tmp/serial.zip
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile('/tmp/serial.zip')
+          bad = z.testzip()
+          if bad:
+              raise SystemExit(f'Bad zip entry: {bad}')
+          z.extractall('/tmp/serial')
+          PY
 
-          cp -a /tmp/my-blog-serial/src/. src/
+          cp -a /tmp/serial/src/. src/
 
           git config user.name "molan-import-bot"
           git config user.email "willowgslf@gmail.com"
