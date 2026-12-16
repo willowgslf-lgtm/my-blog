@@ -1,0 +1,65 @@
+---
+import { siteConfig } from '../site.config';
+
+const g = siteConfig.giscus;
+// 未配置仓库时不渲染评论区，也不加载外部脚本
+const enabled = Boolean(g.repo && g.repoId && g.categoryId);
+---
+
+{
+  enabled && (
+    <section class="comments" aria-label="评论区">
+      <h2>评论</h2>
+      <div id="giscus-container"></div>
+      <script
+        is:inline
+        data-repo={g.repo}
+        data-repo-id={g.repoId}
+        data-category={g.category}
+        data-category-id={g.categoryId}
+        data-mapping={g.mapping}
+        data-lang={g.lang}
+      >
+        (function () {
+          var cfg = document.currentScript.dataset;
+          function currentTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark'
+              ? 'dark'
+              : 'light';
+          }
+          function loadGiscus() {
+            var container = document.getElementById('giscus-container');
+            if (!container || container.querySelector('iframe')) return;
+            var s = document.createElement('script');
+            s.src = 'https://giscus.app/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('data-repo', cfg.repo);
+            s.setAttribute('data-repo-id', cfg.repoId);
+            s.setAttribute('data-category', cfg.category);
+            s.setAttribute('data-category-id', cfg.categoryId);
+            s.setAttribute('data-mapping', cfg.mapping);
+            s.setAttribute('data-strict', '0');
+            s.setAttribute('data-reactions-enabled', '1');
+            s.setAttribute('data-emit-metadata', '0');
+            s.setAttribute('data-input-position', 'top');
+            s.setAttribute('data-theme', currentTheme());
+            s.setAttribute('data-lang', cfg.lang);
+            container.appendChild(s);
+          }
+          loadGiscus();
+
+          // 主题切换时通过 postMessage 同步给 Giscus iframe
+          document.addEventListener('themechange', function (e) {
+            var iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: e.detail.theme === 'dark' ? 'dark' : 'light' } } },
+              'https://giscus.app'
+            );
+          });
+        })();
+      </script>
+    </section>
+  )
+}

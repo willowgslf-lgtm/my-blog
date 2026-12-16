@@ -1,0 +1,21 @@
+---
+import { siteConfig } from '../site.config';
+import { url } from '../utils/url';
+
+const year = new Date().getFullYear();
+const copyrightYear =
+  siteConfig.since && siteConfig.since < year
+    ? `${siteConfig.since}–${year}`
+    : `${year}`;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© {copyrightYear} {siteConfig.author} · 由 <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> 构建</span>
+    <div class="footer-links">
+      <a href={url('rss.xml')}>RSS</a>
+      <a href={url('sitemap-index.xml')}>Sitemap</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
