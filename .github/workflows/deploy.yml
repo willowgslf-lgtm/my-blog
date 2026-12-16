@@ -44,6 +44,13 @@ jobs:
             echo "BASE_PATH=/${REPO_NAME}/" >> "$GITHUB_ENV"
           fi
 
+      - name: Ensure App release sync script
+        run: |
+          mkdir -p scripts
+          if [ ! -f scripts/sync-app-release-posts.mjs ]; then
+            curl -fsSL "https://aka.doubaocdn.com/s/uyBNeKzUl1" -o scripts/sync-app-release-posts.mjs
+          fi
+
       - name: Sync App release posts
         run: npm run sync:app-posts
         env:
@@ -53,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/posts .github/app-release-posts.json
+          git add scripts src/content/posts .github/app-release-posts.json
           if git diff --staged --quiet; then
             echo "No new App release posts to commit."
           else
