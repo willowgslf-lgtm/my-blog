@@ -1,5 +1,7 @@
 # 我的博客（Astro + GitHub Pages）
 
+[![Deploy Blog to GitHub Pages](https://github.com/willowgslf-lgtm/my-blog/actions/workflows/deploy.yml/badge.svg)](https://github.com/willowgslf-lgtm/my-blog/actions/workflows/deploy.yml)
+
 一个轻量、无后端的静态博客：Markdown 写作、标签/分类、全文搜索、RSS、Giscus 评论、可选访问统计，推送到 `main` 分支后由 GitHub Actions 自动发布到 GitHub Pages。
 
 ## 本地运行
