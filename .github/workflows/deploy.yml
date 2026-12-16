@@ -4,14 +4,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # 每 6 小时检查一次 talkghost 新 Release；GitHub 定时任务可能有短暂延迟。
     - cron: '23 */6 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [app-release-published]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,9 +30,6 @@ jobs:
         with:
           node-version: 20
 
-      # 仓库未提交 package-lock.json 时使用 npm install；
-      # 若后续提交了 lock 文件，可改回更快、更可复现的 npm ci，
-      # 并在 setup-node 中恢复 cache: npm。
       - name: Install dependencies
         run: npm install
 
@@ -46,6 +42,24 @@ jobs:
             echo "BASE_PATH=/" >> "$GITHUB_ENV"
           else
             echo "BASE_PATH=/${REPO_NAME}/" >> "$GITHUB_ENV"
+          fi
+
+      - name: Sync App release posts
+        run: npm run sync:app-posts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit synced App release posts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/posts .github/app-release-posts.json
+          if git diff --staged --quiet; then
+            echo "No new App release posts to commit."
+          else
+            git commit -m "content: sync Talkghost release posts"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
       - name: Build with Pagefind index
