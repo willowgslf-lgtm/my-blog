@@ -3,11 +3,11 @@
  */
 export const siteConfig = {
   /** 博客名称（显示在顶部、浏览器标题、RSS 中） */
-  title: '我的博客',
+  title: 'willowLX的博客',
   /** 一句话简介（首页副标题、SEO 描述） */
   description: '记录技术、生活与思考。',
   /** 作者名（文章页版权、页脚） */
-  author: '博主',
+  author: 'willowLX',
   /** 建站年份（页脚版权起始年份） */
   since: 2026,
 

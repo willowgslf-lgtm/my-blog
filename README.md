@@ -1,4 +1,4 @@
-# 我的博客（Astro + GitHub Pages）
+# willowLX的博客（Astro + GitHub Pages）
 
 [![Deploy Blog to GitHub Pages](https://github.com/willowgslf-lgtm/my-blog/actions/workflows/deploy.yml/badge.svg)](https://github.com/willowgslf-lgtm/my-blog/actions/workflows/deploy.yml)
 
