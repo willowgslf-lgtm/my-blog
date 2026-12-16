@@ -1,0 +1,80 @@
+/* 视觉减法：去掉过重装饰，保留排版本身 */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.write-btn:hover,
+.btn:hover,
+.post-nav a:hover {
+  transform: none;
+}
+
+.featured {
+  padding: 0.4rem 0 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.post-list {
+  counter-reset: none;
+}
+
+.post-list > li {
+  position: static;
+}
+
+.post-list > li::before {
+  content: none;
+}
+
+.post-list > li:first-child .post-card {
+  border-top: 1px solid var(--border);
+}
+
+.article-header,
+.article-footer {
+  border-color: var(--border);
+}
+
+.article-header {
+  border-bottom-width: 1px;
+}
+
+.article-footer {
+  border-top-width: 1px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.article-content > p:first-of-type::first-letter {
+  float: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.toc-title {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary);
+}
+
+.contribute-steps {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+
+.contribute-steps li {
+  padding-left: 0;
+}
+
+.contribute-steps li::before {
+  content: none;
+}
