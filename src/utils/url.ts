@@ -2,10 +2,11 @@ import { siteConfig } from '../site.config';
 
 /**
  * 拼接带 GitHub Pages 子路径 base 的站内链接。
- * BASE_URL 始终以 "/" 结尾，例如 "/" 或 "/my-blog/"。
+ * BASE_URL 可能是 "/" 或 "/my-blog"，统一补齐尾斜杠。
  */
 export function url(path = ''): string {
-  const base = import.meta.env.BASE_URL;
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   let clean = path;
   while (clean.startsWith('/')) clean = clean.slice(1);
   return `${base}${clean}`;
