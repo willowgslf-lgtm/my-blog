@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppDownloadCard from '../components/AppDownloadCard.astro';
+import Giscus from '../components/Giscus.astro';
+import { appRelease } from '../data/appRelease';
+---
+
+<BaseLayout
+  title={`${appRelease.name} 下载与更新日志`}
+  description={`${appRelease.fullName} Android APK 最新版 v${appRelease.version} 下载地址与更新记录。`}
+>
+  <header class="app-page-head">
+    <p class="app-page-kicker">APP DOWNLOAD</p>
+    <h1>{appRelease.fullName}</h1>
+    <p>最新安装包、备用下载线路和版本更新记录都放在这里。</p>
+  </header>
+
+  <AppDownloadCard detailed />
+
+  <section class="app-note" aria-label="安装说明">
+    <h2>安装说明</h2>
+    <ul>
+      <li>当前提供 Android APK；iPhone/iOS 构建需要自行签名安装。</li>
+      <li>如果浏览器提示“该类型文件可能有风险”，选择保留或继续下载即可。</li>
+      <li>主线路走 GitHub Release；下载失败时可使用备用 COS 线路，但备用包当前是 v3.4.8。</li>
+      <li>安装后可在 App 内“我的 → 检查更新”继续升级。</li>
+    </ul>
+    <p class="app-note__links">
+      <a href={appRelease.releasesUrl} target="_blank" rel="noopener noreferrer">全部 GitHub Releases</a>
+      <a href={appRelease.repoUrl} target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    </p>
+  </section>
+
+  <section class="changelog" aria-labelledby="changelog-title">
+    <div class="changelog__head">
+      <h2 id="changelog-title">更新日志</h2>
+      <a href={appRelease.releaseUrl} target="_blank" rel="noopener noreferrer">
+        查看 v{appRelease.version} Release
+      </a>
+    </div>
+
+    <ol class="changelog__list">
+      {
+        appRelease.history.map((item) => (
+          <li class="changelog__item">
+            <div class="changelog__meta">
+              <span class="changelog__version">v{item.version}</span>
+              <time datetime={item.date}>{item.date}</time>
+            </div>
+            <ul class="changelog__notes">
+              {item.notes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <div class="app-comments">
+    <Giscus title="下载问题留言" />
+  </div>
+</BaseLayout>
+
+<style>
+  .app-page-head {
+    margin: 0.6rem 0 1.4rem;
+  }
+
+  .app-page-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+  }
+
+  .app-page-head h1 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    letter-spacing: -0.025em;
+  }
+
+  .app-page-head p:last-child {
+    margin: 0.65rem 0 0;
+    color: var(--text-secondary);
+  }
+
+  .app-note,
+  .changelog {
+    margin-top: 2.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .app-note h2,
+  .changelog h2 {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+  }
+
+  .app-note ul {
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.95;
+  }
+
+  .app-note__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .app-note a,
+  .changelog__head a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .changelog__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .changelog__head a {
+    flex-shrink: 0;
+    font-size: 0.86rem;
+  }
+
+  .changelog__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .changelog__item {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .changelog__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .changelog__version {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .changelog__meta time {
+    color: var(--text-tertiary);
+  }
+
+  .changelog__notes {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+  }
+
+  .app-comments {
+    max-width: 760px;
+    margin: 3rem auto 0;
+  }
+
+  @media (max-width: 640px) {
+    .changelog__head {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .changelog__item {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding: 1rem 0;
+    }
+
+    .changelog__meta {
+      flex-direction: row;
+      gap: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+import { appRelease } from '../data/appRelease';
+import { url } from '../utils/url';
+
+interface Props {
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+---
+
+<section class="app-card" aria-labelledby="app-card-title">
+  <div class="app-card__main">
+    <p class="app-card__kicker">
+      <span class="app-card__pin">置顶</span>
+      最新安装包 · {appRelease.platform}
+    </p>
+    <h2 id="app-card-title">
+      {appRelease.name}
+      <span class="app-card__version">v{appRelease.version}</span>
+    </h2>
+    <p class="app-card__desc">{appRelease.latestNotes[0]}</p>
+    <div class="app-card__meta">
+      <time datetime={appRelease.releasedAt}>{appRelease.releasedAt}</time>
+      <span>{appRelease.sizeLabel}</span>
+      <span>versionCode {appRelease.versionCode}</span>
+    </div>
+  </div>
+
+  <div class="app-card__actions">
+    <a
+      class="app-card__download"
+      href={appRelease.apkUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      下载最新 APK
+    </a>
+    <div class="app-card__links">
+      <a href={appRelease.releaseUrl} target="_blank" rel="noopener noreferrer">
+        本次 Release
+      </a>
+      <a href={appRelease.repoUrl} target="_blank" rel="noopener noreferrer">
+        GitHub 仓库
+      </a>
+      {
+        detailed && (
+          <a href={appRelease.fallbackUrl} target="_blank" rel="noopener noreferrer">
+            备用下载（旧版）
+          </a>
+        )
+      }
+    </div>
+    {
+      !detailed && (
+        <a class="app-card__more" href={url('app')}>
+          查看更新日志与备用线路 →
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .app-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.4rem;
+    align-items: center;
+    margin: 1.4rem 0 2rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--bg-elevated);
+  }
+
+  .app-card__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.55rem;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+  }
+
+  .app-card__pin {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.42rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border-strong));
+    border-radius: 4px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    letter-spacing: 0;
+  }
+
+  .app-card h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.32rem;
+    letter-spacing: -0.015em;
+  }
+
+  .app-card__version {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 650;
+  }
+
+  .app-card__desc {
+    margin: 0.55rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .app-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.7rem;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .app-card__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    min-width: 210px;
+  }
+
+  .app-card__download {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.72rem 1.1rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .app-card__download:hover {
+    filter: brightness(1.05);
+  }
+
+  .app-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .app-card__links a,
+  .app-card__more {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .app-card__links a:hover,
+  .app-card__more:hover {
+    color: var(--accent);
+  }
+
+  .app-card__more {
+    text-align: center;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 720px) {
+    .app-card {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      padding: 1.1rem;
+    }
+
+    .app-card__actions {
+      min-width: 0;
+    }
+  }
+</style>
