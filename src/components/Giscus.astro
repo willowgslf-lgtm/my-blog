@@ -1,7 +1,13 @@
 ---
 import { siteConfig } from '../site.config';
 
+interface Props {
+  title?: string;
+}
+
+const { title = '评论' } = Astro.props;
 const g = siteConfig.giscus;
+// 未配置仓库时不渲染评论区，也不加载外部脚本
 const enabled = Boolean(g.repo && g.repoId && g.categoryId);
 const owner = siteConfig.repo.split('/')[0];
 ---
@@ -9,7 +15,7 @@ const owner = siteConfig.repo.split('/')[0];
 {
   enabled && (
     <section class="comments" aria-label="评论区">
-      <h2>评论</h2>
+      <h2>{title}</h2>
       <div id="giscus-container"></div>
       <script
         is:inline
@@ -49,6 +55,7 @@ const owner = siteConfig.repo.split('/')[0];
           }
           loadGiscus();
 
+          // 主题切换时通过 postMessage 同步给 Giscus iframe
           document.addEventListener('themechange', function (e) {
             var iframe = document.querySelector('iframe.giscus-frame');
             if (!iframe || !iframe.contentWindow) return;
@@ -66,7 +73,7 @@ const owner = siteConfig.repo.split('/')[0];
 {
   !enabled && (
     <section class="comments" id="giscus-setup" hidden>
-      <h2>评论</h2>
+      <h2>{title}</h2>
       <p>评论区尚未完成 Giscus 配置。配置后，读者可以直接用 GitHub 账号登录并评论。</p>
     </section>
     <script is:inline define:vars={{ owner }}>
