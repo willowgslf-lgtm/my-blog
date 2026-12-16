@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { url } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter((p) => !p.data.draft);
+  const categoryMap = new Map<string, typeof posts>();
+
+  for (const post of posts) {
+    const category = post.data.category || '未分类';
+    if (!categoryMap.has(category)) categoryMap.set(category, []);
+    categoryMap.get(category)!.push(post);
+  }
+
+  return [...categoryMap.entries()].map(([category, categorizedPosts]) => ({
+    // params 传原始值，Astro 会自行处理产物路径；页面链接处再 encodeURIComponent
+    params: { category },
+    props: {
+      category,
+      posts: categorizedPosts.sort(
+        (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+      ),
+    },
+  }));
+}
+
+const { category, posts } = Astro.props;
+---
+
+<BaseLayout title={`分类：${category}`}>
+  <div class="page-head">
+    <h1>{category}</h1>
+    <p>
+      共 {posts.length} 篇文章 · <a href={url('categories')}>查看全部分类</a>
+    </p>
+  </div>
+
+  <ul class="post-list">
+    {posts.map((post) => (
+      <PostCard post={post} />
+    ))}
+  </ul>
+</BaseLayout>

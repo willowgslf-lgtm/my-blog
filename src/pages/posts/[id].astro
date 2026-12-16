@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Giscus from '../../components/Giscus.astro';
+import { formatDate, url } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts'))
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      // 列表按时间倒序：index-1 是较新的一篇，index+1 是较早的一篇
+      newer: index > 0 ? posts[index - 1] : null,
+      older: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: Awaited<ReturnType<typeof getCollection<'posts'>>>[number];
+  newer: Awaited<ReturnType<typeof getCollection<'posts'>>>[number] | null;
+  older: Awaited<ReturnType<typeof getCollection<'posts'>>>[number] | null;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, description, pubDate, updatedDate, category, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header class="article-header">
+      <h1>{title}</h1>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>发布于 {formatDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <time datetime={updatedDate.toISOString()}>
+              · 更新于 {formatDate(updatedDate)}
+            </time>
+          )
+        }
+        <span class="meta-sep" aria-hidden="true"></span>
+        <a class="cat-chip" href={url(`categories/${encodeURIComponent(category)}/`)}>
+          {category}
+        </a>
+      </div>
+    </header>
+
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      {
+        tags.length > 0 && (
+          <div class="chip-row" aria-label="文章标签">
+            {tags.map((tag) => (
+              <a class="tag-chip" href={url(`tags/${encodeURIComponent(tag)}/`)}>
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <nav class="post-nav" aria-label="文章导航">
+        {
+          older ? (
+            <a class="post-nav__prev" href={url(`posts/${older.id}/`)}>
+              <span class="nav-label">← 较早一篇</span>
+              <span class="nav-title">{older.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          newer && (
+            <a class="post-nav__next" href={url(`posts/${newer.id}/`)}>
+              <span class="nav-label">较新一篇 →</span>
+              <span class="nav-title">{newer.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </footer>
+
+    <Giscus />
+  </article>
+</BaseLayout>
