@@ -3,6 +3,7 @@ import { siteConfig } from '../site.config';
 import { url } from '../utils/url';
 
 const base = import.meta.env.BASE_URL;
+// 去掉 base 前缀后判断当前导航高亮
 const currentPath = Astro.url.pathname.replace(base, '/');
 
 const navItems = [
@@ -10,6 +11,7 @@ const navItems = [
   { label: '分类', href: url('categories'), match: (p: string) => p.startsWith('/categories') },
   { label: '标签', href: url('tags'), match: (p: string) => p.startsWith('/tags') },
   { label: '搜索', href: url('search'), match: (p: string) => p.startsWith('/search') },
+  { label: 'App', href: url('app'), match: (p: string) => p.startsWith('/app') },
 ];
 
 const githubOwner = siteConfig.repo.split('/')[0];
