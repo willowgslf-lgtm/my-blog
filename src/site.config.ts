@@ -11,6 +11,10 @@ export const siteConfig = {
   /** 建站年份（页脚版权起始年份） */
   since: 2026,
 
+  /** GitHub 仓库（用于“写文章 / 编辑本文 / 投稿”跳转） */
+  repo: 'willowgslf-lgtm/my-blog',
+  branch: 'main',
+
   /**
    * Giscus 评论（基于 GitHub Discussions）。
    * 配置步骤见 README.md「开启评论」。

@@ -8,9 +8,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** 文章页等需要右侧目录时使用更宽的容器 */
+  wide?: boolean;
 }
 
-const { title, description = siteConfig.description } = Astro.props;
+const { title, description = siteConfig.description, wide = false } = Astro.props;
 const pageTitle = title ? `${title} · ${siteConfig.title}` : siteConfig.title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -55,7 +57,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body>
     <Header />
     <main class="site-main">
-      <div class="container">
+      <div class:list={['container', { 'container--wide': wide }]}>
         <slot />
       </div>
     </main>
