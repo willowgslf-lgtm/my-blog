@@ -23,7 +23,7 @@ const { detailed = false } = Astro.props;
     <div class="app-card__meta">
       <time datetime={appRelease.releasedAt}>{appRelease.releasedAt}</time>
       <span>{appRelease.sizeLabel}</span>
-      <span>versionCode {appRelease.versionCode}</span>
+      {appRelease.versionCode && <span>versionCode {appRelease.versionCode}</span>}
     </div>
   </div>
 

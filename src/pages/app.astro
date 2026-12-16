@@ -50,19 +50,34 @@ import { appRelease } from '../data/appRelease';
       </a>
     </div>
 
+    <p class="changelog__source">
+      日志在构建时自动同步自 GitHub Releases；若刚发布新版本，站点会在定时构建后更新。
+    </p>
+
     <ol class="changelog__list">
       {
         appRelease.history.map((item) => (
           <li class="changelog__item">
             <div class="changelog__meta">
-              <span class="changelog__version">v{item.version}</span>
+              <a class="changelog__version" href={item.releaseUrl} target="_blank" rel="noopener noreferrer">
+                v{item.version}
+                {item.prerelease && <span class="changelog__badge">预览</span>}
+              </a>
               <time datetime={item.date}>{item.date}</time>
             </div>
-            <ul class="changelog__notes">
-              {item.notes.map((note) => (
-                <li>{note}</li>
-              ))}
-            </ul>
+            {item.notes.length > 0 ? (
+              <ul class="changelog__notes">
+                {item.notes.map((note) => (
+                  <li>{note}</li>
+                ))}
+              </ul>
+            ) : (
+              <p class="changelog__empty">
+                GitHub Release 未填写该版本的具体更新内容，可前往
+                <a href={item.releaseUrl} target="_blank" rel="noopener noreferrer"> Release 页面</a>
+                查看。
+              </p>
+            )}
           </li>
         ))
       }
@@ -177,9 +192,34 @@ import { appRelease } from '../data/appRelease';
     font-size: 0.8rem;
   }
 
+  .changelog__source {
+    margin: -0.25rem 0 0.4rem;
+    color: var(--text-tertiary);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
   .changelog__version {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--accent);
     font-weight: 700;
+    text-decoration: none;
+  }
+
+  .changelog__version:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .changelog__badge {
+    padding: 0.08rem 0.32rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text-tertiary);
+    font-size: 0.68rem;
+    font-weight: 500;
   }
 
   .changelog__meta time {
@@ -191,6 +231,17 @@ import { appRelease } from '../data/appRelease';
     padding-left: 1.15rem;
     color: var(--text-secondary);
     line-height: 1.85;
+  }
+
+  .changelog__empty {
+    margin: 0;
+    color: var(--text-tertiary);
+    line-height: 1.85;
+  }
+
+  .changelog__empty a {
+    color: var(--accent);
+    text-underline-offset: 3px;
   }
 
   .app-comments {

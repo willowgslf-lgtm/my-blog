@@ -3,7 +3,12 @@ name: Deploy Blog to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # 每 6 小时检查一次 talkghost 新 Release；GitHub 定时任务可能有短暂延迟。
+    - cron: '23 */6 * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [app-release-published]
 
 permissions:
   contents: read
@@ -45,6 +50,8 @@ jobs:
 
       - name: Build with Pagefind index
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
