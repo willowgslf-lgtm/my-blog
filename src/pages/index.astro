@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { siteConfig } from '../site.config';
+
+const posts = (await getCollection('posts'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{siteConfig.title}</h1>
+    <p>{siteConfig.description}</p>
+  </section>
+
+  {
+    posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    ) : (
+      <div class="empty-state">
+        还没有已发布的文章，去 <code>src/content/posts/</code> 写下第一篇吧。
+      </div>
+    )
+  }
+</BaseLayout>
