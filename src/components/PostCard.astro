@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, url } from '../utils/url';
+import { url, readingTime } from '../utils/url';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -8,33 +8,38 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, pubDate, category, tags } = post.data;
+const minutes = readingTime(post.body);
+const shortDate = pubDate.toLocaleDateString('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  month: '2-digit',
+  day: '2-digit',
+});
 ---
 
-<li>
-  <article class="post-card">
-    <h2 class="post-card__title">
+<li class="archive-item">
+  <time class="archive-date" datetime={pubDate.toISOString()}>{shortDate}</time>
+
+  <article class="archive-main">
+    <h2 class="archive-title">
       <a href={url(`posts/${post.id}/`)}>{title}</a>
     </h2>
-    {description && <p class="post-card__desc">{description}</p>}
-    <div class="post-meta">
-      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+    {description && <p class="archive-desc">{description}</p>}
+    <div class="archive-meta">
       {category && (
-        <>
-          <span class="meta-sep" aria-hidden="true"></span>
-          <a
-            class="cat-chip"
-            href={url(`categories/${encodeURIComponent(category)}/`)}
-          >
-            {category}
-          </a>
-        </>
+        <a
+          class="archive-cat"
+          href={url(`categories/${encodeURIComponent(category)}/`)}
+        >
+          {category}
+        </a>
       )}
       {tags.length > 0 && (
-        <>
-          <span class="meta-sep" aria-hidden="true"></span>
-          <span>{tags.slice(0, 3).map((tag) => `#${tag}`).join('  ')}</span>
-        </>
+        <span class="archive-tags">
+          {tags.slice(0, 3).map((tag) => `#${tag}`).join(' ')}
+        </span>
       )}
     </div>
   </article>
+
+  <span class="archive-read">{minutes} 分钟</span>
 </li>

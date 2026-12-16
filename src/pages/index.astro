@@ -2,55 +2,46 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { formatDate, url } from '../utils/url';
+import { url } from '../utils/url';
 
 const posts = (await getCollection('posts'))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-const [featured, ...rest] = posts;
+const groups = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  const items = groups.get(year) ?? [];
+  items.push(post);
+  groups.set(year, items);
+}
+const yearGroups = [...groups.entries()].sort((a, b) => b[0] - a[0]);
 ---
 
 <BaseLayout>
+  <div class="archive-toolbar">
+    <div>
+      <h1>文章归档</h1>
+      <p class="archive-subtitle">共 {posts.length} 篇，按时间倒序排列</p>
+    </div>
+    <a class="archive-search" href={url('search')}>搜索文章</a>
+  </div>
+
   {
-    featured && (
-      <section class="featured">
-        <a class="cat-chip" href={url(`categories/${encodeURIComponent(featured.data.category)}/`)}>
-          {featured.data.category}
-        </a>
-        <h2 class="featured__title">
-          <a href={url(`posts/${featured.id}/`)}>{featured.data.title}</a>
+    yearGroups.map(([year, yearPosts]) => (
+      <section class="archive-year" aria-labelledby={`year-${year}`}>
+        <h2 class="archive-year__title" id={`year-${year}`}>
+          <span>{year}</span>
+          <span class="archive-year__count">{yearPosts.length}</span>
         </h2>
-        {featured.data.description && (
-          <p class="featured__desc">{featured.data.description}</p>
-        )}
-        <div class="post-meta">
-          <time datetime={featured.data.pubDate.toISOString()}>
-            {formatDate(featured.data.pubDate)}
-          </time>
-          <a class="featured__more" href={url(`posts/${featured.id}/`)}>
-            阅读全文
-          </a>
-        </div>
+        <ul class="archive-list">
+          {yearPosts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </ul>
       </section>
-    )
+    ))
   }
 
-  {
-    rest.length > 0 && (
-      <ul class="post-list">
-        {rest.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </ul>
-    )
-  }
-
-  {
-    posts.length === 0 && (
-      <div class="empty-state">
-        还没有文章。
-      </div>
-    )
-  }
+  {posts.length === 0 && <div class="empty-state">还没有文章。</div>}
 </BaseLayout>
