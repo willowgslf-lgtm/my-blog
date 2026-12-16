@@ -1,0 +1,47 @@
+name: Import serial posts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-serial-posts.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-serial-posts
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and apply serial posts
+        env:
+          BUNDLE_URL: https://aka.doubaocdn.com/s/UbrMzGKTWY
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 "$BUNDLE_URL" -o /tmp/my-blog-serial-bundle.zip
+          mkdir -p /tmp/my-blog-serial
+          unzip -q /tmp/my-blog-serial-bundle.zip -d /tmp/my-blog-serial
+
+          cp -a /tmp/my-blog-serial/src/. src/
+
+          git config user.name "molan-import-bot"
+          git config user.email "willowgslf@gmail.com"
+          git add src/content/posts
+
+          if git diff --cached --quiet; then
+            echo "No serial post changes to commit."
+          else
+            git commit -m "content: 连载导入末栏正文"
+            git push origin HEAD:main
+          fi
