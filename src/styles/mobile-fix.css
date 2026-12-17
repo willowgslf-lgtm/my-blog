@@ -1,0 +1,65 @@
+/* 手机端文章页修正：避免目录侧栏隐藏后仍保留空网格轨道。 */
+
+@media (max-width: 1099px) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .post-grid > article {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .site-main {
+    padding: 1.35rem 0 3rem;
+  }
+
+  .article-header {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.55rem, 7vw, 1.9rem);
+  }
+
+  .article-content {
+    font-size: 1rem;
+    line-height: 1.86;
+    overflow-wrap: anywhere;
+  }
+
+  .article-content p,
+  .article-content li,
+  .article-content blockquote {
+    min-width: 0;
+  }
+
+  .article-content pre,
+  .article-content table {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .article-content img,
+  .article-content video,
+  .article-content iframe {
+    max-width: 100%;
+  }
+
+  .post-nav a {
+    padding: 0.9rem 1rem;
+  }
+
+  .giscus,
+  .giscus-frame {
+    max-width: 100%;
+  }
+}
